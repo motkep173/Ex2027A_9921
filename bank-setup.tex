@@ -98,6 +98,24 @@
 % התשובה הסופית של סעיף, במסגרת
 \providecommand{\ans}{} \renewcommand{\ans}[1]{\boxed{#1}}
 
+% גרף של פונקציית מדרגות (למשל פונקציית התפלגות מצטברת):
+% \stepgraph{xmin/xmax}{a/b/y/l/r, ...}{כיתוב}. כל חלק הוא קטע אופקי בגובה y מ-a עד b. בקצה השמאלי l ובימני r:
+% c = נקודה מלאה, o = נקודה ריקה, n = בלי נקודה (הקטע ממשיך עד קצה הגרף). באתר הגרף מצויר ב-SVG.
+\newcommand{\sgdot}[3]{\if#1c\fill[venncolor] (#2,#3) circle (1.7pt);\fi
+  \if#1o\filldraw[draw=venncolor,fill=white] (#2,#3) circle (1.7pt);\fi}
+\newcommand{\stepgraph}[3]{%
+\begin{tikzpicture}[x=1cm,y=3.2cm,baseline=(current bounding box.center)]
+  \foreach \xa/\xb in {#1} {
+    \draw[->,gray] (\xa-0.4,0)--(\xb+0.6,0) node[right] {\scriptsize$t$};
+    \draw[->,gray] (0,-0.08)--(0,1.2);
+    \foreach \a/\b/\y/\l/\r in {#2} {
+      \draw[very thick,venncolor] (\a,\y)--(\b,\y);
+      \if\l n\else\draw[gray] (\a,0.03)--(\a,-0.03) node[below] {\scriptsize$\a$};\fi
+      \if\y 0\else\draw[gray,densely dotted] (\xa-0.4,\y)--(\a,\y);
+        \node[left,font=\scriptsize] at (\xa-0.4,\y) {$\y$};\fi
+      \sgdot{\l}{\a}{\y}\sgdot{\r}{\b}{\y}}}
+  \node[below] at (current bounding box.south) {\small #3};
+\end{tikzpicture}}
 % דיאגרמת ון לשלוש קבוצות A, B, C. הארגומנט הראשון מונה את האזורים הצבועים: 1 = בתוך הקבוצה,
 % 0 = מחוצה לה (לפי הסדר A/B/C). למשל \venn{1/1/0,0/1/1}{(ג)}. באתר הדיאגרמה מצוירת ב-SVG.
 \definecolor{venncolor}{RGB}{35,72,168}
