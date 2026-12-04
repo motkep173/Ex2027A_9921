@@ -107,6 +107,7 @@ def normalize(body):
     s = re.sub(r'\\(begin|end)\{center\}|\\hfill\b|\\renewcommand\{\\arraystretch\}\{[^}]*\}', '', s)
     # Venn diagrams: a placeholder that survives the text conversion, drawn as SVG by figures()
     s = replace_cmd(s, 'venn', lambda regions, label: f'@@VENN:{regions.replace(" ", "")}:{label}@@', 2)
+    s = re.sub(r'\\challenge\b\s*', '@@CHALLENGE@@', s)       # a challenging question or part: an orange star
     s = replace_cmd(s, 'stepgraph', lambda rng, parts, label:
                     f'@@STEP:{rng.replace(" ", "")}:{re.sub(r"[ \n]", "", parts)}:{label}@@', 3)
     return s
@@ -170,6 +171,7 @@ def step_svg(rng, parts, label):
 
 def figures(h):
     h = re.sub(r'@@VENN:([^:@]*):([^@]*)@@', lambda m: venn_svg(m.group(1), m.group(2)), h)
+    h = h.replace('@@CHALLENGE@@', '<span class="challenge" title="תרגיל מאתגר" aria-label="תרגיל מאתגר">★</span> ')
     h = re.sub(r'@@STEP:([^:@]*):([^:@]*):([^@]*)@@', lambda m: step_svg(m.group(1), m.group(2), m.group(3)), h)
     # diagrams that stand together (one per line in the source) are laid out in one row
     return re.sub(r'((?:<figure class="venn">.*?</figure>\s*(?:<br>\s*)?){2,})',
