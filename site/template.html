@@ -250,6 +250,14 @@ footer { font-size: var(--step--1); color: var(--muted); border-top: 1px solid v
 
 /* Venn diagrams (drawn as SVG by make_site.py) and tables */
 .figs { display: flex; flex-wrap: wrap; gap: 10px 16px; justify-content: center; }
+.sg-axis { stroke: var(--muted); stroke-width: 1; }
+.sg-guide { stroke: var(--muted); stroke-width: 0.8; stroke-dasharray: 2 2; }
+.sg-line { stroke: var(--accent); stroke-width: 2.6; }
+.sg-closed { fill: var(--accent); }
+.sg-open { fill: #fff; stroke: var(--accent); stroke-width: 1.6; }
+figure.stepgraph text { font: 11px "Times New Roman", serif; fill: var(--ink); text-anchor: middle; }
+figure.stepgraph .sg-y { text-anchor: end; }
+figure.stepgraph .sg-t { font-style: italic; text-anchor: start; }
 figure.venn { margin: 0; display: inline-grid; justify-items: center; gap: 2px; font-size: var(--step--1); color: var(--muted); }
 figure.venn svg { display: block; }
 .venn-fill { fill: rgba(35, 72, 168, 0.32); }

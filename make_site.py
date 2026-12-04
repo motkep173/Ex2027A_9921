@@ -107,6 +107,8 @@ def normalize(body):
     s = re.sub(r'\\(begin|end)\{center\}|\\hfill\b|\\renewcommand\{\\arraystretch\}\{[^}]*\}', '', s)
     # Venn diagrams: a placeholder that survives the text conversion, drawn as SVG by figures()
     s = replace_cmd(s, 'venn', lambda regions, label: f'@@VENN:{regions.replace(" ", "")}:{label}@@', 2)
+    s = replace_cmd(s, 'stepgraph', lambda rng, parts, label:
+                    f'@@STEP:{rng.replace(" ", "")}:{re.sub(r"[ \n]", "", parts)}:{label}@@', 3)
     return s
 
 
@@ -137,8 +139,38 @@ def venn_svg(regions, label, n=[0]):
             f'<figcaption>{html.escape(label)}</figcaption></figure>')
 
 
+def step_svg(rng, parts, label):
+    """A step function: rng is xmin/xmax, parts lists a/b/y/l/r pieces (l, r: c closed, o open, n none)."""
+    xa, xb = (float(v) for v in rng.split('/'))
+    pieces = [p.split('/') for p in parts.split(',') if p]
+    ux, uy, left, top = 34, 110, 38, 10
+    X = lambda x: left + (x - xa + 0.4) * ux
+    Y = lambda y: top + (1.15 - y) * uy
+    w, h = X(xb + 0.6) + 12, Y(0) + 22
+    num = lambda v: (f'{float(v):g}').replace('-', '−')
+    out = [f'<line x1="{X(xa - 0.4):.1f}" y1="{Y(0):.1f}" x2="{X(xb + 0.6):.1f}" y2="{Y(0):.1f}" class="sg-axis"/>',
+           f'<line x1="{X(0):.1f}" y1="{Y(-0.08):.1f}" x2="{X(0):.1f}" y2="{Y(1.2):.1f}" class="sg-axis"/>',
+           f'<text x="{X(xb + 0.6) + 4:.1f}" y="{Y(0) + 4:.1f}" class="sg-t">t</text>']
+    dots = []
+    for a, b, y, l, r in pieces:
+        a, b, yv = float(a), float(b), float(y)
+        out.append(f'<line x1="{X(a):.1f}" y1="{Y(yv):.1f}" x2="{X(b):.1f}" y2="{Y(yv):.1f}" class="sg-line"/>')
+        if l != 'n':
+            out.append(f'<text x="{X(a):.1f}" y="{Y(0) + 15:.1f}" class="sg-num">{num(a)}</text>')
+        if yv != 0:
+            out.append(f'<line x1="{X(xa - 0.4):.1f}" y1="{Y(yv):.1f}" x2="{X(a):.1f}" y2="{Y(yv):.1f}" class="sg-guide"/>'
+                       f'<text x="{X(xa - 0.4) - 4:.1f}" y="{Y(yv) + 4:.1f}" class="sg-num sg-y">{num(y)}</text>')
+        for flag, x in ((l, a), (r, b)):
+            if flag in 'co':
+                dots.append(f'<circle cx="{X(x):.1f}" cy="{Y(yv):.1f}" r="3.4" class="sg-{"closed" if flag == "c" else "open"}"/>')
+    return (f'<figure class="venn stepgraph"><svg viewBox="0 0 {w:.0f} {h:.0f}" width="{w:.0f}" height="{h:.0f}" '
+            f'role="img" aria-label="גרף {html.escape(label)}" direction="ltr">{"".join(out + dots)}</svg>'
+            f'<figcaption>{html.escape(label)}</figcaption></figure>')
+
+
 def figures(h):
     h = re.sub(r'@@VENN:([^:@]*):([^@]*)@@', lambda m: venn_svg(m.group(1), m.group(2)), h)
+    h = re.sub(r'@@STEP:([^:@]*):([^:@]*):([^@]*)@@', lambda m: step_svg(m.group(1), m.group(2), m.group(3)), h)
     # diagrams that stand together (one per line in the source) are laid out in one row
     return re.sub(r'((?:<figure class="venn">.*?</figure>\s*(?:<br>\s*)?){2,})',
                   lambda m: '<div class="figs">' + re.sub(r'<br>', '', m.group(1)) + '</div>', h)
