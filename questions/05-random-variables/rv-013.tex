@@ -1,0 +1,53 @@
+% ==================================================================
+% id:       rv-013
+% topic:    משתנים מקריים
+% subtopic: פונקציית הסתברות ופונקציית התפלגות מצטברת
+% solution: full
+% ==================================================================
+\begin{enumerate}
+\item פונקציית ההסתברות של משתנה מקרי $X$ היא $\PP_X(k)=c\cdot k$ לכל $k\in\set{1,2,3,4,5}$. מצאו את $c$ ואת $\PP(X\ge4)$.
+\begin{solbox}
+סכום ההסתברויות הוא $1$:
+\[
+c(1+2+3+4+5)=15c=1\quad\Longrightarrow\quad c=\ans{\tfrac1{15}}
+\]
+לכן $\PP(X\ge4)=\frac4{15}+\frac5{15}=\ans{\frac35}$.
+\end{solbox}
+\item פונקציית ההסתברות של משתנה מקרי $Z$ היא
+\[
+\PP_Z(k)=c\cdot\Big(\frac13\Big)^k,\qquad k=1,2,3,\dots
+\]
+מצאו את $c$, את $F_Z(n)$ לכל $n$ טבעי, ואת $\PP(Z\ge4)$.
+\hint{סכום ההסתברויות הוא טור הנדסי.}
+\begin{solbox}
+סכום ההסתברויות הוא $1$. זה טור הנדסי עם איבר ראשון $\frac13$ ומנה $\frac13$:
+\[
+\sum_{k=1}^\infty c\Big(\frac13\Big)^k=c\cdot\frac{\frac13}{1-\frac13}=\frac c2=1
+\]
+ולכן $c=\ans{2}$. בשביל $F_Z(n)$ סוכמים את $n$ האיברים הראשונים (סכום של סדרה הנדסית):
+\[
+F_Z(n)=\PP(Z\le n)=\sum_{k=1}^n2\Big(\frac13\Big)^k=2\cdot\frac13\cdot\frac{1-(\frac13)^n}{1-\frac13}=\ans{1-\Big(\frac13\Big)^n}
+\]
+ולכן
+\[
+\PP(Z\ge4)=1-F_Z(3)=\Big(\frac13\Big)^3=\ans{\frac1{27}}
+\]
+\end{solbox}
+\item \textbf{(סעיף מאתגר)} פונקציית ההסתברות של משתנה מקרי $Y$ היא
+\[
+\PP_Y(k)=\frac c{k(k+1)},\qquad k=1,2,3,\dots
+\]
+מצאו את $c$, את $F_Y(n)$ לכל $n$ טבעי, ואת $\PP(Y\ge10)$.
+\hint{$\frac1{k(k+1)}=\frac1k-\frac1{k+1}$. כתבו את הסכום $\sum_{k=1}^n$ והסתכלו מה מצטמצם.}
+\begin{solbox}
+לפי הרמז, הסכום החלקי הוא טלסקופי:
+\[
+\sum_{k=1}^n\frac1{k(k+1)}=\Big(1-\frac12\Big)+\Big(\frac12-\frac13\Big)+\dots+\Big(\frac1n-\frac1{n+1}\Big)=1-\frac1{n+1}
+\]
+כש־$n\to\infty$ זה שואף ל־$1$, ולכן $\sum_{k\ge1}\PP_Y(k)=c=1$, כלומר $c=\ans{1}$. אותו חישוב נותן
+\[
+F_Y(n)=\PP(Y\le n)=\ans{1-\frac1{n+1}}
+\]
+ולכן $\PP(Y\ge10)=1-F_Y(9)=\ans{\frac1{10}}$. שימו לב: הטווח אינסופי, ו־$F_Y(n)<1$ לכל $n$, אבל $F_Y(n)\to1$.
+\end{solbox}
+\end{enumerate}
