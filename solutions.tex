@@ -120,6 +120,18 @@
 \expandafter\def\csname qref@rv-035\endcsname{100}
 \expandafter\def\csname qref@rv-036\endcsname{101}
 \expandafter\def\csname qref@rv-039\endcsname{102}
+\expandafter\def\csname qref@rv-004\endcsname{103}
+\expandafter\def\csname qref@rv-005\endcsname{104}
+\expandafter\def\csname qref@rv-009\endcsname{105}
+\expandafter\def\csname qref@rv-037\endcsname{106}
+\expandafter\def\csname qref@rv-038\endcsname{107}
+\expandafter\def\csname qref@joint-001\endcsname{108}
+\expandafter\def\csname qref@joint-002\endcsname{109}
+\expandafter\def\csname qref@joint-003\endcsname{110}
+\expandafter\def\csname qref@joint-004\endcsname{111}
+\expandafter\def\csname qref@joint-005\endcsname{112}
+\expandafter\def\csname qref@joint-006\endcsname{113}
+\expandafter\def\csname qref@joint-007\endcsname{114}
 \renewcommand{\qref}[1]{\ifcsname qref@#1\endcsname\csname qref@#1\endcsname\else\textenglish{#1}\fi}
 
 \newpage
@@ -193,6 +205,26 @@
 \noindent \bknum{100}\ (ג)\enskip מה ההסתברות שבבוקר אחד לא תהיה אף תאונה? ואיזה משתנה סופר את הבקרים האלה?\par\smallskip
 \noindent \bknum{101}\enskip נוסחת בייס, עם החלוקה ״יום חופשה״ / ״יום לימודים״.\par\smallskip
 \noindent \bknum{102}\enskip בהינתן $X=k$, איך מתפלג $Y$? חלקו לפי הערך של $X$ (נוסחת ההסתברות השלמה, עם אינסוף מאורעות), והשתמשו ב־$\sum_{n=0}^\infty\frac{x^n}{n!}=e^x$.\par\smallskip
+\noindent \bknum{103}\ (א)\enskip מתי $X+Y=1$? שני המשתנים מקבלים רק ערכים שלמים ואי-שליליים.\par\smallskip
+\noindent \bknum{103}\ (ג)\enskip חלקו לפי הערך של $X$, שיכול להיות רק $0,1,2,3$ או $4$.\par\smallskip
+\noindent \bknum{104}\ (א)\enskip שני משתנים \emph{בלתי} תלויים אם $\PP(U=a,\ V=b)=\PP(U=a)\,\PP(V=b)$ לכל זוג ערכים $a,b$. כדי להראות שהם תלויים, מספיק למצוא זוג אחד שעבורו השוויון לא מתקיים.\par\smallskip
+\noindent \bknum{105}\ (ב)\enskip בכל שנה יש ארבע אפשרויות לשני הקורסים. חלקו לפי השנה $k$ שבה שניהם יוצאים לשבתון, וסכמו על $k$.\par\smallskip
+\noindent \bknum{106}\ (א)\enskip מתי $Z=n$? פרקו לפי הערך של $X$, ובסוף היעזרו בבינום של ניוטון.\par\smallskip
+\noindent \bknum{106}\ (ב)\enskip לפי ההגדרה של הסתברות מותנית: $\set{X=k}\cap\set{Z=n}=\set{X=k,\ Y=n-k}$.\par\smallskip
+\noindent \bknum{107}\ (א)\enskip ״לא התקבלה אף שיחה״ פירושו $X+Y=0$. איך מתפלג $X+Y$?\par\smallskip
+\noindent \bknum{107}\ (ג)\enskip המאורע ״השיחה היחידה הגיעה בקו הראשון״ הוא $\set{X=1,\ Y=0}$.\par\smallskip
+
+\subsection*{משתנים מקריים רב-ממדיים}
+\noindent \bknum{108}\ (א)\enskip המאורעות $\set{Y=0}$ ו־$\set{Y=1}$ הם חלוקה של $\Omega$. איך מחשבים מהם את $\PP(X=a)$?\par\smallskip
+\noindent \bknum{108}\ (ב)\enskip $X$ ו־$Y$ בלתי תלויים אם $\PP_{X,Y}(a,b)=\PP_X(a)\,\PP_Y(b)$ לכל $a,b$. השוו כל משבצת בטבלה למכפלת השוליות שלה.\par\smallskip
+\noindent \bknum{108}\ (ג)\enskip בכל מאורע, סמנו בטבלה את המשבצות $(a,b)$ שמקיימות את התנאי, וסכמו אותן.\par\smallskip
+\noindent \bknum{109}\ (א)\enskip מתי הקטנה היא $a$ והגדולה היא $b$? הבחינו בין שלושה מקרים: $a<b$, $a=b$ ו־$a>b$.\par\smallskip
+\noindent \bknum{110}\ (א)\enskip מה סכום כל ההסתברויות $\PP_{X,Y}(i,j)$?\par\smallskip
+\noindent \bknum{111}\ (א)\enskip זהו מרחב הסתברות אחיד עם $8$ תוצאות. רשמו לכל תוצאה את הזוג $(X,Y)$.\par\smallskip
+\noindent \bknum{112}\ (א)\enskip כל אחד מהשניים בוחר ״$2$״ בהסתברות $\frac14$, ספרה אי-זוגית בהסתברות $\frac12$, ו-״$4$״ בהסתברות $\frac14$. שימו לב ש-$X+Y\le2$.\par\smallskip
+\noindent \bknum{113}\ (א)\enskip אם $X<5$, אז בהכרח $Y=2$. מתי $X=k$ ו-$Y=2$? בניסיון ה-$k$ הייתה החמצה, ובדיוק באחד מה-$k-1$ הניסיונות שלפניו הייתה החמצה.\par\smallskip
+\noindent \bknum{114}\ (א)\enskip $X$ ו-$Y$ לא יכולים להיות שווים. אם $k<l$, תארו במילים מה קרה בהטלות $1,\dots,k-1$, בהטלה $k$, בהטלות $k+1,\dots,l-1$ ובהטלה $l$.\par\smallskip
+\noindent \bknum{114}\ (ג)\enskip מה המשמעות של $W$ במילים? מה ההסתברות שהטלה מסוימת ״עוצרת״ את $W$?\par\smallskip
 
 \newpage
 \section*{פתרונות}
@@ -311,5 +343,19 @@
 \bookq[]{questions/05-random-variables/rv-035}
 \bookq[]{questions/05-random-variables/rv-036}
 \bookq[]{questions/05-random-variables/rv-039}
+\bookq[]{questions/05-random-variables/rv-004}
+\bookq[]{questions/05-random-variables/rv-005}
+\bookq[]{questions/05-random-variables/rv-009}
+\bookq[]{questions/05-random-variables/rv-037}
+\bookq[]{questions/05-random-variables/rv-038}
+
+
+\bookq[\section{משתנים מקריים רב-ממדיים}]{questions/08-joint/joint-001}
+\bookq[]{questions/08-joint/joint-002}
+\bookq[]{questions/08-joint/joint-003}
+\bookq[]{questions/08-joint/joint-004}
+\bookq[]{questions/08-joint/joint-005}
+\bookq[]{questions/08-joint/joint-006}
+\bookq[]{questions/08-joint/joint-007}
 
 \end{document}
