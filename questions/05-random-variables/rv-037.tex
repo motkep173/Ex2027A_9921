@@ -1,0 +1,35 @@
+% ==================================================================
+% id:       rv-037
+% topic:    משתנים מקריים
+% subtopic: משתנים מקריים בלתי תלויים
+% solution: full
+% ==================================================================
+יהיו $X\sim\Poi(\lambda_1)$ ו-$Y\sim\Poi(\lambda_2)$ משתנים מקריים בלתי תלויים, ונסמן $Z=X+Y$.
+\begin{enumerate}
+\item הראו ש-$Z\sim\Poi(\lambda_1+\lambda_2)$.
+\hint{מתי $Z=n$? פרקו לפי הערך של $X$, ובסוף היעזרו בבינום של ניוטון.}
+\begin{solbox}
+הטווח של $Z$ הוא $\set{0,1,2,\dots}$. יהי $n\ge0$. המאורע $\set{Z=n}$ הוא האיחוד הזר של המאורעות $\set{X=k,\ Y=n-k}$, עבור $k=0,1,\dots,n$. לפי אי-התלות,
+\[
+\PP(Z=n)=\sum_{k=0}^n\PP(X=k)\,\PP(Y=n-k)=\sum_{k=0}^n e^{-\lambda_1}\frac{\lambda_1^k}{k!}\cdot e^{-\lambda_2}\frac{\lambda_2^{\,n-k}}{(n-k)!}.
+\]
+נכפול ונחלק ב-$n!$, ונזהה את המקדם הבינומי $\frac{n!}{k!\,(n-k)!}=\binom nk$:
+\[
+\PP(Z=n)=\frac{e^{-(\lambda_1+\lambda_2)}}{n!}\sum_{k=0}^n\binom nk\lambda_1^k\lambda_2^{\,n-k}=e^{-(\lambda_1+\lambda_2)}\frac{(\lambda_1+\lambda_2)^n}{n!},
+\]
+לפי הבינום של ניוטון. זו בדיוק פונקציית ההסתברות של $\ans{\Poi(\lambda_1+\lambda_2)}$.
+\end{solbox}
+\item יהי $n\ge1$. מצאו את ההסתברות $\PP(X=k\mid Z=n)$ לכל $k=0,1,\dots,n$. מה ההתפלגות שמתקבלת?
+\hint{לפי ההגדרה של הסתברות מותנית: $\set{X=k}\cap\set{Z=n}=\set{X=k,\ Y=n-k}$.}
+\begin{solbox}
+לפי ההגדרה של הסתברות מותנית, אי-התלות וסעיף (א),
+\[
+\PP(X=k\mid Z=n)=\frac{\PP(X=k,\ Y=n-k)}{\PP(Z=n)}=\frac{e^{-\lambda_1}\frac{\lambda_1^k}{k!}\cdot e^{-\lambda_2}\frac{\lambda_2^{\,n-k}}{(n-k)!}}{e^{-(\lambda_1+\lambda_2)}\frac{(\lambda_1+\lambda_2)^n}{n!}}.
+\]
+החזקות של $e$ מצטמצמות, ונשאר
+\[
+\PP(X=k\mid Z=n)=\binom nk\left(\frac{\lambda_1}{\lambda_1+\lambda_2}\right)^k\left(\frac{\lambda_2}{\lambda_1+\lambda_2}\right)^{n-k}.
+\]
+כלומר, בהינתן $Z=n$, ההתפלגות של $X$ היא $\ans{\Bin\!\left(n,\frac{\lambda_1}{\lambda_1+\lambda_2}\right)}$: כל אחד מ-$n$ המקרים ״שייך״ ל-$X$ בהסתברות $\frac{\lambda_1}{\lambda_1+\lambda_2}$, בלי תלות באחרים.
+\end{solbox}
+\end{enumerate}
