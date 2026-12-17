@@ -104,9 +104,13 @@ def normalize(body):
     # \mbox{\(x\)} around a whole formula (app-001)
     s = re.sub(r'\\\(\s*\\mbox\{\\\((.*?)\\\)\}\s*\\\)', r'\\(\1\\)', s)
     s = re.sub(r'\\mbox\{\\\((.*?)\\\)\}', r'\\(\1\\)', s)
+    # \begin{LTR}: tables read left to right (the values column on the left)
+    s = re.sub(r'\\begin\{LTR\}', '\n@@LTR@@\n', s)
+    s = re.sub(r'\\end\{LTR\}', '\n@@/LTR@@\n', s)
     s = re.sub(r'\\(begin|end)\{center\}|\\hfill\b|\\renewcommand\{\\arraystretch\}\{[^}]*\}', '', s)
     # Venn diagrams: a placeholder that survives the text conversion, drawn as SVG by figures()
     s = replace_cmd(s, 'venn', lambda regions, label: f'@@VENN:{regions.replace(" ", "")}:{label}@@', 2)
+    s = replace_cmd(s, 'hl', lambda c: '@@HL@@' + c, 1)       # a highlighted table cell
     s = re.sub(r'\\challenge\b\s*', '@@CHALLENGE@@', s)       # a challenging question or part: an orange star
     s = replace_cmd(s, 'stepgraph', lambda rng, parts, label:
                     f'@@STEP:{rng.replace(" ", "")}:{re.sub(r"[ \n]", "", parts)}:{label}@@', 3)
@@ -172,6 +176,7 @@ def step_svg(rng, parts, label):
 def figures(h):
     h = re.sub(r'@@VENN:([^:@]*):([^@]*)@@', lambda m: venn_svg(m.group(1), m.group(2)), h)
     h = h.replace('@@CHALLENGE@@', '<span class="challenge" title="תרגיל מאתגר" aria-label="תרגיל מאתגר">★</span> ')
+    h = re.sub(r'@@LTR@@(.*?)@@/LTR@@', lambda m: '<div class="ltr" dir="ltr">' + re.sub(r'<br>\s*', '', m.group(1)) + '</div>', h, flags=re.S)
     h = re.sub(r'@@STEP:([^:@]*):([^:@]*):([^@]*)@@', lambda m: step_svg(m.group(1), m.group(2), m.group(3)), h)
     # diagrams that stand together (one per line in the source) are laid out in one row
     return re.sub(r'((?:<figure class="venn">.*?</figure>\s*(?:<br>\s*)?){2,})',
@@ -204,7 +209,10 @@ def tables_to_html(s):
         if not rows:
             head, rows = [], head
         def tr(cells, tag):
-            return '<tr>' + ''.join(f'<{tag}{" class=rule" if i in rule_after else ""}>{c}</{tag}>'
+            def cls(i, c):
+                k = (['rule'] if i in rule_after else []) + (['hl'] if c.startswith('@@HL@@') else [])
+                return f' class="{" ".join(k)}"' if k else ''
+            return '<tr>' + ''.join(f'<{tag}{cls(i, c)}>{c.replace("@@HL@@", "")}</{tag}>'
                                     for i, c in enumerate(cells)) + '</tr>'
         t = ('<div class="tbl-wrap"><table class="tbl">' + ''.join(tr(r, 'th') for r in head) +
              ''.join(tr(r, 'td') for r in rows) + '</table></div>')

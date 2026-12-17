@@ -265,9 +265,11 @@ figure.venn svg { display: block; }
 .venn-line { fill: none; stroke: var(--ink); stroke-width: 1.4; }
 figure.venn text { font: italic 13px "Times New Roman", serif; fill: var(--ink); text-anchor: middle; dominant-baseline: middle; }
 .tbl-wrap { overflow-x: auto; max-width: 100%; }
+.ltr { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; column-gap: 32px; }
 .tbl { border-collapse: collapse; margin: 4px auto; font-variant-numeric: tabular-nums; }
 .tbl th, .tbl td { padding: 4px 12px; text-align: center; white-space: nowrap; }
 .tbl th { border-bottom: 1.5px solid var(--ink); font-weight: 600; }
+.tbl .hl { background: #FBD9B6; }
 .tbl .rule { border-inline-end: 1.5px solid var(--ink); }
 /* A suggested question (preview.html only): pink until it is approved */
 .q.suggested { border-color: #d63384; box-shadow: inset 0 0 0 1px #d63384; }
