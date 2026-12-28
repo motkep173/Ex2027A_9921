@@ -16,7 +16,7 @@ out of index.html until they are approved and moved to questions/.
 """
 import base64, html, json, os, re, subprocess, sys
 
-from make_bank import load, load_structure, order_key, suggested_dir, unreleased, load_sheets
+from make_bank import load, load_structure, order_key, suggested_dir, unreleased, load_sheets, load_extras
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(HERE, 'site')
@@ -585,7 +585,12 @@ def main():
                 c.setdefault('sheet', []).append([sheet, ''])
     sheet_numbers = sorted({n for marks in sheets.values() for n, _ in marks})
 
-    payload = json.dumps({'taxonomy': {'topics': topics}, 'sheets': sheet_numbers, 'questions': cards},
+    # Games and simulations at the start of a subtopic (structure.txt, '@@ ...'), only for subtopics on the site
+    shown_subs = {c['sub'] for c in cards}
+    extras = {sub: [{'kind': k, 'url': u, 'name': n, 'text': t} for k, u, n, t in lst]
+              for sub, lst in load_extras().items() if sub in shown_subs}
+
+    payload = json.dumps({'taxonomy': {'topics': topics}, 'sheets': sheet_numbers, 'questions': cards, 'extras': extras},
                          ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     macros = json.load(open(os.path.join(SITE, 'macros.json'), encoding='utf-8'))
     with open(os.path.join(SITE, 'unit-logo.png'), 'rb') as fh:

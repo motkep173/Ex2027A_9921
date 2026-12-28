@@ -35,10 +35,10 @@
 \vfill
 \begin{minipage}{0.62\textwidth}
 \raggedleft\bookletsitenote\\[0.4em]
-{\small\textenglish{\ttfamily \siteurl}}
+{\small\sbox{\bkurlbox}{\textenglish{\ttfamily \siteurl}}\bklinkbox{\siteurl}{\bkurlbox}}
 \end{minipage}\hspace{1.2em}%
 \begin{minipage}{2.6cm}
-\centering\qrcode[height=2.4cm]{\siteurl}
+\centering\sbox{\bkurlbox}{\qrcode[height=2.4cm]{\siteurl}}\bklinkbox{\siteurl}{\bkurlbox}
 \end{minipage}\par
 \vspace{2.5em}
 {\small עודכן לאחרונה: \today}

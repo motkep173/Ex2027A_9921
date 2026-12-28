@@ -277,6 +277,51 @@ figure.venn text { font: italic 13px "Times New Roman", serif; fill: var(--ink);
 /* An exercise (or one part of it) that was in a submission sheet */
 .badge.sheet { background: var(--brand-soft); color: var(--brand); border: 1px solid var(--brand-bright); white-space: nowrap; }
 .part-item > .badge.sheet { justify-self: start; }
+/* Quick filters under the search box: submission sheets and "only what I haven't solved" */
+.quick { display: grid; gap: 8px; }
+.quick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.quick-label { font-size: var(--step--1); font-weight: 600; color: var(--muted); margin-inline-end: 2px; }
+.pill { border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; min-width: 28px; background: transparent; cursor: pointer;
+  font: inherit; font-size: var(--step--1); font-weight: 600; color: var(--muted); }
+.pill:hover { border-color: var(--brand); color: var(--brand); }
+.pill[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.pill.unsolved[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
+button.badge.sheet { cursor: pointer; font: inherit; font-size: var(--step--1); font-weight: 700; }
+button.badge.sheet:hover { filter: brightness(0.96); text-decoration: underline; }
+/* A part of a question has its own small "solved" toggle */
+.part-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+/* The part's text and its small "solved" toggle share one line */
+.part-line { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+.part-line > .q-text { flex: 1 1 auto; min-width: 0; }
+.part-line > .solved-btn { flex: none; padding: 1px 10px; margin-top: 2px; }
+/* A game or a simulation at the start of a subtopic */
+.extra { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--brand-soft); border: 1.5px solid var(--brand-bright); border-radius: 12px; padding: 10px 16px; }
+.extra-text { flex: 1 1 260px; }
+.extra-text > b { display: block; color: var(--brand); }
+.extra-btn { flex: none; background: var(--brand); color: #fff; text-decoration: none; font-weight: 700; border-radius: 999px; padding: 7px 18px; }
+.extra a.extra-btn, .extra a.extra-btn:visited { color: #fff; }
+.extra-btn:hover { background: #9a4600; }
+.nav-sub .game { margin-inline-start: 4px; }
+.part-item.is-solved { border-inline-start: 3px solid var(--brand-bright); padding-inline-start: 10px; }
+.link-btn { border: 1px solid var(--line); border-radius: 999px; background: transparent; padding: 1px 9px; cursor: pointer; font: inherit; font-size: var(--step--1); color: var(--muted); }
+.link-btn:hover { border-color: var(--accent); color: var(--accent); }
+.q.flash { animation: flash 1.6s ease-out; }
+@keyframes flash { 0% { box-shadow: 0 0 0 4px var(--brand-bright); } 100% { box-shadow: 0 0 0 0 transparent; } }
+/* Where am I: a thin bar at the top of the screen while scrolling the list */
+.whereami { position: sticky; top: 0; z-index: 6; margin: 0 -4px; padding: 6px 12px; border-radius: 0 0 10px 10px;
+  background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line); font-size: var(--step--1); color: var(--muted); }
+.whereami b { color: var(--ink); }
+.q { scroll-margin-top: 44px; }   /* a jump to an exercise stops below the thin bar */
+.nav-sub .run { white-space: nowrap; }
+.to-top { position: fixed; inset-block-end: 20px; inset-inline-end: 20px; z-index: 10; border-radius: 999px; padding: 9px 16px;
+  background: var(--sheet); border: 1px solid var(--accent); color: var(--accent); font-weight: 700; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18); }
+.resume { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px; border-radius: 10px;
+  background: var(--brand-soft); border: 1px solid var(--brand-bright); color: var(--ink); }
+.resume .btn { padding: 4px 12px; }
+.jump-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.more.loading { opacity: 0.6; }
 
 /* Formulas are drawn as SVG (as on the exams bank site): exact sizes, nothing clipped. A display formula wider than
    the card scrolls inside its own line. */
@@ -305,8 +350,51 @@ mjx-assistive-mml { max-width: 100%; overflow: hidden; }
   .hint:not([hidden]), .solution:not([hidden]), .stepwise li:not([hidden]), .stepwise .answer:not([hidden]) { animation: open 0.2s ease-out; }
   @keyframes open { from { opacity: 0.4; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
 }
+
+/* Decorative probability doodles in the empty side margins: wide screens only, fixed while the page scrolls */
+.bg { display: none; }
+@media screen and (min-width: 1360px) {
+  .bg { display: block; position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .bg-side { position: absolute; top: 0; bottom: 0; width: calc((100% - 1160px) / 2 - 12px); }
+  .bg-l { left: 0; } .bg-r { right: 0; }
+  .bg-it { position: absolute; max-width: 84%; opacity: .5; }
+  .bg-it svg { display: block; width: 100%; height: auto; }
+  .bg-tx { font: 1.3rem/1.2 "Cambria Math", "STIX Two Math", Cambria, Georgia, "Times New Roman", serif; color: var(--accent); white-space: nowrap; opacity: .85; }
+}
+/* Narrow margins: everything in one centred column, a bit smaller */
+@media screen and (min-width: 1360px) and (max-width: 1599px) {
+  .bg-it { left: 50% !important; zoom: .8; }
+  .bg-tx { font-size: 1rem; }
+}
 </style>
 
+<!-- רקע קישוטי בשוליים, רק במסך רחב. אין בו תוכן, ולכן הוא מוסתר מקוראי מסך ומהדפסה -->
+<div class="bg" aria-hidden="true" dir="ltr">
+  <div class="bg-side bg-l">
+    <div class="bg-it" style="left:34%;top:7%;width:118px;transform:translate(-50%,-50%) rotate(-5deg)"><svg viewBox="0 0 150 100"><rect x="2" y="2" width="146" height="96" rx="8" fill="none" stroke="#2348a8" stroke-width="2"/><circle cx="58" cy="52" r="33" fill="#2348a8" fill-opacity=".16" stroke="#2348a8" stroke-width="2.5"/><circle cx="94" cy="52" r="33" fill="#f39200" fill-opacity=".2" stroke="#f39200" stroke-width="2.5"/><g font-family="Georgia,serif" font-style="italic" font-size="17" fill="#2348a8"><text x="36" y="57">A</text><text x="103" y="57">B</text><text x="10" y="20" font-style="normal">Ω</text></g></svg></div>
+    <div class="bg-it" style="left:76%;top:17%;width:46px;transform:translate(-50%,-50%) rotate(12deg)"><svg viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="12" fill="#fff" stroke="#2348a8" stroke-width="3"/><circle cx="16" cy="16" r="5" fill="#2348a8"/><circle cx="16" cy="48" r="5" fill="#2348a8"/><circle cx="32" cy="32" r="5" fill="#2348a8"/><circle cx="48" cy="16" r="5" fill="#2348a8"/><circle cx="48" cy="48" r="5" fill="#2348a8"/></svg></div>
+    <div class="bg-it" style="left:30%;top:25%;transform:translate(-50%,-50%) rotate(4deg)"><span class="bg-tx">𝔼[<i>X</i>]&thinsp;=&thinsp;Σ&thinsp;<i>k</i>&thinsp;ℙ(<i>X</i>=<i>k</i>)</span></div>
+    <div class="bg-it" style="left:66%;top:37%;width:122px;transform:translate(-50%,-50%) rotate(3deg)"><svg viewBox="0 0 160 90"><polygon points="52,78 52,39.5 56,33.5 60,27.8 64,22.6 68,18.2 72,14.8 76,12.7 80,12.0 84,12.7 88,14.8 92,18.2 96,22.6 100,27.8 104,33.5 108,39.5 108,78" fill="#2a9d8f" fill-opacity=".2"/><polyline points="8,76.1 12,75.2 16,74.0 20,72.4 24,70.3 28,67.7 32,64.4 36,60.5 40,56.0 44,50.9 48,45.3 52,39.5 56,33.5 60,27.8 64,22.6 68,18.2 72,14.8 76,12.7 80,12.0 84,12.7 88,14.8 92,18.2 96,22.6 100,27.8 104,33.5 108,39.5 112,45.3 116,50.9 120,56.0 124,60.5 128,64.4 132,67.7 136,70.3 140,72.4 144,74.0 148,75.2 152,76.1" fill="none" stroke="#2a9d8f" stroke-width="3" stroke-linecap="round"/><path d="M4 78H156M80 78V12" stroke="#2348a8" stroke-width="1.5" fill="none"/><path d="M80 78V12" stroke="#fff" stroke-width="1.6" stroke-dasharray="4 4"/></svg></div>
+    <div class="bg-it" style="left:24%;top:47%;width:50px;transform:translate(-50%,-50%) rotate(-10deg)"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#fff" stroke="#f39200" stroke-width="3"/><circle cx="32" cy="32" r="22" fill="#f39200" fill-opacity=".14" stroke="#f39200" stroke-width="1.5" stroke-dasharray="3 3"/><text x="32" y="40" text-anchor="middle" font-family="Assistant,Arial" font-weight="700" font-size="22" fill="#f39200">ע</text></svg></div>
+    <div class="bg-it" style="left:66%;top:56%;width:104px;transform:translate(-50%,-50%) rotate(-3deg)"><svg viewBox="0 0 130 110"><g stroke="#2348a8" stroke-width="2" fill="none"><path d="M65 12L32 54M65 12L98 54M32 54L16 96M32 54L48 96M98 54L82 96"/><path d="M98 54L114 96" stroke="#f39200"/><path d="M65 12L98 54" stroke="#f39200"/></g><circle cx="65" cy="12" r="7" fill="#fff" stroke="#2348a8" stroke-width="2.5"/><circle cx="32" cy="54" r="7" fill="#fff" stroke="#2348a8" stroke-width="2.5"/><circle cx="98" cy="54" r="7" fill="#fff" stroke="#f39200" stroke-width="2.5"/><circle cx="16" cy="96" r="7" fill="#fff" stroke="#2348a8" stroke-width="2.5"/><circle cx="48" cy="96" r="7" fill="#fff" stroke="#2348a8" stroke-width="2.5"/><circle cx="82" cy="96" r="7" fill="#fff" stroke="#2348a8" stroke-width="2.5"/><circle cx="114" cy="96" r="7" fill="#fff" stroke="#f39200" stroke-width="2.5"/></svg></div>
+    <div class="bg-it" style="left:30%;top:67%;transform:translate(-50%,-50%) rotate(-5deg)"><span class="bg-tx">ℙ(<i>A</i>&thinsp;|&thinsp;<i>B</i>)</span></div>
+    <div class="bg-it" style="left:72%;top:76%;width:82px;transform:translate(-50%,-50%) rotate(6deg)"><svg viewBox="0 0 90 90"><g stroke-width="2.5" fill="#fff"><rect x="14" y="16" width="42" height="60" rx="6" stroke="#2348a8" transform="rotate(-12 35 46)"/><rect x="36" y="14" width="42" height="60" rx="6" stroke="#f39200" transform="rotate(10 57 44)"/></g><g transform="rotate(10 57 44)"><path d="M57 58C44 47 43 41 46.5 36.5C50 33 55 35 57 39C59 35 64 33 67.5 36.5C71 41 70 47 57 58Z" fill="#f39200" fill-opacity=".7"/></g></svg></div>
+    <div class="bg-it" style="left:28%;top:85%;width:122px;transform:translate(-50%,-50%) rotate(3deg)"><svg viewBox="0 0 150 90"><rect x="8" y="75.8" width="11" height="4.2" rx="1.5" fill="#2348a8" fill-opacity="0.3"/><rect x="23" y="57.6" width="11" height="22.4" rx="1.5" fill="#2348a8" fill-opacity="0.3"/><rect x="38" y="27.7" width="11" height="52.3" rx="1.5" fill="#2348a8" fill-opacity="0.3"/><rect x="53" y="10.3" width="11" height="69.7" rx="1.5" fill="#f39200" fill-opacity="0.55"/><rect x="68" y="21.9" width="11" height="58.1" rx="1.5" fill="#2348a8" fill-opacity="0.3"/><rect x="83" y="49.0" width="11" height="31.0" rx="1.5" fill="#2348a8" fill-opacity="0.3"/><rect x="98" y="69.7" width="11" height="10.3" rx="1.5" fill="#2348a8" fill-opacity="0.3"/><rect x="113" y="78.0" width="11" height="2.0" rx="1.5" fill="#2348a8" fill-opacity="0.3"/><rect x="128" y="79.8" width="11" height="0.2" rx="1.5" fill="#2348a8" fill-opacity="0.3"/><path d="M3 80H147" stroke="#2348a8" stroke-width="2"/></svg></div>
+    <div class="bg-it" style="left:74%;top:94%;transform:translate(-50%,-50%) rotate(-3deg)"><span class="bg-tx"><i>X</i>&thinsp;~&thinsp;Bin(<i>n</i>,&thinsp;<i>p</i>)</span></div>
+  </div>
+  <div class="bg-side bg-r">
+    <div class="bg-it" style="left:66%;top:8%;width:122px;transform:translate(-50%,-50%) rotate(4deg)"><svg viewBox="0 0 150 90"><rect x="8" y="75.8" width="11" height="4.2" rx="1.5" fill="#2348a8" fill-opacity="0.3"/><rect x="23" y="57.6" width="11" height="22.4" rx="1.5" fill="#2348a8" fill-opacity="0.3"/><rect x="38" y="27.7" width="11" height="52.3" rx="1.5" fill="#2348a8" fill-opacity="0.3"/><rect x="53" y="10.3" width="11" height="69.7" rx="1.5" fill="#f39200" fill-opacity="0.55"/><rect x="68" y="21.9" width="11" height="58.1" rx="1.5" fill="#2348a8" fill-opacity="0.3"/><rect x="83" y="49.0" width="11" height="31.0" rx="1.5" fill="#2348a8" fill-opacity="0.3"/><rect x="98" y="69.7" width="11" height="10.3" rx="1.5" fill="#2348a8" fill-opacity="0.3"/><rect x="113" y="78.0" width="11" height="2.0" rx="1.5" fill="#2348a8" fill-opacity="0.3"/><rect x="128" y="79.8" width="11" height="0.2" rx="1.5" fill="#2348a8" fill-opacity="0.3"/><path d="M3 80H147" stroke="#2348a8" stroke-width="2"/></svg></div>
+    <div class="bg-it" style="left:26%;top:18%;width:50px;transform:translate(-50%,-50%) rotate(10deg)"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#fff" stroke="#2a9d8f" stroke-width="3"/><circle cx="32" cy="32" r="22" fill="#2a9d8f" fill-opacity=".14" stroke="#2a9d8f" stroke-width="1.5" stroke-dasharray="3 3"/><text x="32" y="40" text-anchor="middle" font-family="Assistant,Arial" font-weight="700" font-size="22" fill="#2a9d8f">פ</text></svg></div>
+    <div class="bg-it" style="left:66%;top:28%;transform:translate(-50%,-50%) rotate(-4deg)"><span class="bg-tx">Var[<i>X</i>]</span></div>
+    <div class="bg-it" style="left:34%;top:38%;width:84px;transform:translate(-50%,-50%) rotate(-4deg)"><svg viewBox="0 0 100 110"><path d="M22 22C22 34 8 42 8 66C8 92 26 104 50 104C74 104 92 92 92 66C92 42 78 34 78 22" fill="#2348a8" fill-opacity=".07" stroke="#2348a8" stroke-width="3" stroke-linecap="round"/><path d="M16 20H84" stroke="#2348a8" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="84" r="10" fill="#f39200" fill-opacity=".55" stroke="#f39200" stroke-width="1.5"/><circle cx="52" cy="91" r="10" fill="#2348a8" fill-opacity=".55" stroke="#2348a8" stroke-width="1.5"/><circle cx="73" cy="82" r="10" fill="#2a9d8f" fill-opacity=".55" stroke="#2a9d8f" stroke-width="1.5"/><circle cx="40" cy="64" r="10" fill="#2a9d8f" fill-opacity=".55" stroke="#2a9d8f" stroke-width="1.5"/><circle cx="62" cy="64" r="10" fill="#f39200" fill-opacity=".55" stroke="#f39200" stroke-width="1.5"/><circle cx="22" cy="64" r="10" fill="#2348a8" fill-opacity=".55" stroke="#2348a8" stroke-width="1.5"/><circle cx="81" cy="61" r="10" fill="#f39200" fill-opacity=".55" stroke="#f39200" stroke-width="1.5"/></svg></div>
+    <div class="bg-it" style="left:74%;top:49%;width:46px;transform:translate(-50%,-50%) rotate(-14deg)"><svg viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="12" fill="#fff" stroke="#f39200" stroke-width="3"/><circle cx="16" cy="16" r="5" fill="#f39200"/><circle cx="32" cy="32" r="5" fill="#f39200"/><circle cx="48" cy="48" r="5" fill="#f39200"/></svg></div>
+    <div class="bg-it" style="left:32%;top:58%;width:122px;transform:translate(-50%,-50%) rotate(4deg)"><svg viewBox="0 0 150 95"><path d="M12 88V6M6 84H146" stroke="#2348a8" stroke-width="1.5"/><g stroke="#2a9d8f" stroke-width="3" stroke-linecap="round"><path d="M12 84H36M36 68H66M66 42H96M96 16H142"/></g><g fill="#2a9d8f"><circle cx="36" cy="68" r="4"/><circle cx="66" cy="42" r="4"/><circle cx="96" cy="16" r="4"/></g><g fill="#fff" stroke="#2a9d8f" stroke-width="2"><circle cx="36" cy="84" r="3.6"/><circle cx="66" cy="68" r="3.6"/><circle cx="96" cy="42" r="3.6"/></g></svg></div>
+    <div class="bg-it" style="left:70%;top:68%;transform:translate(-50%,-50%) rotate(4deg)"><span class="bg-tx">Cov[<i>X</i>,&thinsp;<i>Y</i>]</span></div>
+    <div class="bg-it" style="left:32%;top:77%;width:118px;transform:translate(-50%,-50%) rotate(5deg)"><svg viewBox="0 0 150 100"><rect x="2" y="2" width="146" height="96" rx="8" fill="none" stroke="#2348a8" stroke-width="2"/><circle cx="58" cy="52" r="33" fill="#2348a8" fill-opacity=".16" stroke="#2348a8" stroke-width="2.5"/><circle cx="94" cy="52" r="33" fill="#f39200" fill-opacity=".2" stroke="#f39200" stroke-width="2.5"/><g font-family="Georgia,serif" font-style="italic" font-size="17" fill="#2348a8"><text x="36" y="57">A</text><text x="103" y="57">B</text><text x="10" y="20" font-style="normal">Ω</text></g></svg></div>
+    <div class="bg-it" style="left:74%;top:86%;width:46px;transform:translate(-50%,-50%) rotate(10deg)"><svg viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="12" fill="#fff" stroke="#2a9d8f" stroke-width="3"/><circle cx="16" cy="16" r="5" fill="#2a9d8f"/><circle cx="16" cy="32" r="5" fill="#2a9d8f"/><circle cx="16" cy="48" r="5" fill="#2a9d8f"/><circle cx="48" cy="16" r="5" fill="#2a9d8f"/><circle cx="48" cy="32" r="5" fill="#2a9d8f"/><circle cx="48" cy="48" r="5" fill="#2a9d8f"/></svg></div>
+    <div class="bg-it" style="left:32%;top:94%;transform:translate(-50%,-50%) rotate(-4deg)"><span class="bg-tx"><i>n</i>!&thinsp;/&thinsp;(<i>n</i>−<i>k</i>)!</span></div>
+  </div>
+</div>
 <div class="wrap" dir="rtl" lang="he">
   <header class="topbar">
     <img class="logo" src="/*__LOGO__*/" alt="היחידה להוראת קורסי יסוד, הפקולטה למדעי הטבע, אוניברסיטת בן־גוריון בנגב" width="228" height="54">
@@ -325,7 +413,9 @@ mjx-assistive-mml { max-width: 100%; overflow: hidden; }
         <li>בחרו נושא או תת־נושא בסרגל כדי לתרגל את מה שלמדתם השבוע. התרגילים מסודרים לפי סדר החומר, כמו בחוברת.</li>
         <li data-nohints>נסו לפתור לבד, ורק אז לחצו על <span class="key">הצג פתרון</span>. הפתרון נפתח שלב אחר שלב, כדי שתוכלו לנסות להמשיך לבד אחרי כל שלב.</li>
         <li data-hints>נסו לפתור לבד. נתקעתם? לחצו על <span class="key">קבלת רמז</span>, ורק אז על <span class="key">הצג פתרון</span>. הפתרון נפתח שלב אחר שלב, כדי שתוכלו לנסות להמשיך לבד אחרי כל שלב.</li>
-        <li>פתרתם תרגיל? לחצו על <span class="key">סמנו כפתורה</span> שבראש התרגיל. הסימון נשמר רק בדפדפן הזה, ובסרגל מופיע ✓ ליד כל תת־נושא שפתרתם את כל התרגילים שבו.</li>
+        <li>פתרתם? לחצו על <span class="key">סמנו כפתורה</span>, ליד כל סעיף או בראש התרגיל כולו. הסימון נשמר רק בדפדפן הזה. בסרגל מופיעה ההתקדמות בכל תת־נושא, והכפתור <span class="key">רק מה שעוד לא פתרתי</span> מסתיר את מה שכבר סימנתם.</li>
+        <li>תרגיל או סעיף שהיה באחת המטלות להגשה מסומן <span class="key">מטלה</span>. לחיצה על התווית, או על מספר המטלה מתחת לחיפוש, מציגה רק את התרגילים של אותה מטלה.</li>
+        <li>מחפשים תרגיל מסוים? הקלידו את המספר שלו בחיפוש (למשל 57). ליד כל תת־נושא בסרגל מופיעים מספרי התרגילים שבו, ולכל תרגיל יש קישור ישיר (🔗).</li>
         <li>תרגיל או סעיף שמסומנים ב־<span class="challenge">★</span> מאתגרים יותר.</li>
         <li>אפשר להוריד את חוברת התרגילים ואת חוברת ה<span data-hints>רמזים וה</span>פתרונות כקובצי PDF. המספור בהן זהה למספור כאן.</li>
       </ul>
@@ -340,7 +430,12 @@ mjx-assistive-mml { max-width: 100%; overflow: hidden; }
   </button>
   <div class="search" role="search">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input type="search" id="search" placeholder="חיפוש בתרגילים, למשל: בינומי" aria-label="חיפוש חופשי בתרגילים" autocomplete="off">
+    <input type="search" id="search" placeholder="חיפוש, או מספר תרגיל" aria-label="חיפוש חופשי בתרגילים, או מספר תרגיל" autocomplete="off">
+  </div>
+
+  <div class="quick">
+    <div class="quick-row" id="sheet-pills" hidden><span class="quick-label">מטלות:</span></div>
+    <div class="quick-row"><button class="pill unsolved" id="unsolved" type="button" aria-pressed="false">רק מה שעוד לא פתרתי</button></div>
   </div>
 
   <details class="nav" id="nav">
@@ -379,6 +474,8 @@ mjx-assistive-mml { max-width: 100%; overflow: hidden; }
     <div id="order-note">הסעיפים מסודרים לפי סדר החומר, כמו בחוברת.</div>
   </div>
 
+  <div class="resume" id="resume" hidden></div>
+  <div class="whereami" id="where" hidden></div>
   <main id="main" aria-live="polite"></main>
   </div>
   </div>
@@ -387,6 +484,8 @@ mjx-assistive-mml { max-width: 100%; overflow: hidden; }
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     נושאים וסינון
   </button>
+
+  <button class="to-top" id="to-top" type="button" hidden>⬆ למעלה</button>
 
   <footer>
     <div id="footer-stats"></div>
@@ -414,7 +513,8 @@ window.MathJax = {
 const DATA = JSON.parse(document.getElementById("data").textContent);
 const QUESTIONS = DATA.questions;
 const TOPICS = DATA.taxonomy.topics;
-const PAGE = 15;
+const EXTRAS = DATA.extras || {};   // games and simulations at the start of a subtopic
+const PAGE = 50;
 
 const topicSel = document.getElementById("topic");
 const subSel = document.getElementById("sub");
@@ -469,30 +569,84 @@ QUESTIONS.forEach(q => {
 });
 const matchesSearch = (q, words) => words.every(w => q.haystack.includes(w));
 
-// Exercises the student marked as solved (by exercise, not by part); kept in this browser only.
+// Parts the student marked as solved; a question counts as solved when all its parts are. Kept in this browser only.
 // Storage may be unavailable (private mode): then the marks last until the page is closed.
+// The marks used to be by question ("exercises-9921-solved"): a question marked there counts as all its parts.
 const SOLVED_KEY = "exercises-9921-solved";
-const solved = new Set((() => { try { return JSON.parse(localStorage.getItem(SOLVED_KEY)) || []; } catch { return []; } })());
-function setSolved(qid, on) {
-  on ? solved.add(qid) : solved.delete(qid);
-  try { localStorage.setItem(SOLVED_KEY, JSON.stringify([...solved])); } catch {}
+const PARTS_KEY = "exercises-9921-solved-parts";
+const readList = k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } };
+const PARTS_OF = {};
+QUESTIONS.forEach(q => { if (q.book && !q.suggested) (PARTS_OF[q.qid] = PARTS_OF[q.qid] || []).push(q.id); });
+const solvedParts = new Set(readList(PARTS_KEY));
+{
+  const old = readList(SOLVED_KEY);
+  if (old.length) {
+    old.forEach(qid => (PARTS_OF[qid] || []).forEach(id => solvedParts.add(id)));
+    try { localStorage.setItem(PARTS_KEY, JSON.stringify([...solvedParts])); localStorage.removeItem(SOLVED_KEY); } catch {}
+  }
+}
+const isQSolved = qid => !!(PARTS_OF[qid] && PARTS_OF[qid].every(id => solvedParts.has(id)));
+function setParts(ids, on) {
+  ids.forEach(id => on ? solvedParts.add(id) : solvedParts.delete(id));
+  try { localStorage.setItem(PARTS_KEY, JSON.stringify([...solvedParts])); } catch {}
   showStats();
   renderNav();
 }
-// The "solved" toggle in the head line of an exercise card; only for exercises of the booklet.
-function solvedBtn(q, c, meta) {
-  if (!q.book || q.suggested) return;
+// The mark of an exercise (or a part) that was in a submission sheet: "מטלה 2", with the parts when
+// the question is shown as one card. A click shows only the exercises of that sheet.
+function sheetBadges(q) {
+  return (q.sheet || []).map(([n, parts]) => {
+    const b = el("button", "badge sheet",
+      `מטלה ${n}` + (parts ? `: ${parts.includes(",") ? "סעיפים" : "סעיף"} ${parts}` : ""));
+    b.type = "button";
+    b.title = `הצגת התרגילים ממטלה ${n} בלבד`;
+    b.addEventListener("click", () => setSheet(n));
+    return b;
+  });
+}
+const qnum = q => q.book ? parseInt(q.book, 10) : 0;
+
+// A "solved" toggle: for a whole question (all its parts) or for one part. All toggles of a card repaint together.
+function solvedBtn(ids, c, target, small) {
+  ids = ids.filter(id => solvedParts.has(id) || Object.values(PARTS_OF).some(l => l.includes(id)));
+  if (!ids.length) return;
   const b = el("button", "solved-btn");
   b.type = "button";
-  const paint = () => {
-    const on = solved.has(q.qid);
+  b.dataset.ids = ids.join(" ");
+  b.dataset.small = small ? "1" : "";
+  b.addEventListener("click", () => {
+    const on = !ids.every(id => solvedParts.has(id));
+    setParts(ids, on);
+    paintCard(c);
+  });
+  target.append(b);
+  paintCard(c);
+}
+function paintCard(c) {
+  c.querySelectorAll(".solved-btn").forEach(b => {
+    const ids = b.dataset.ids.split(" "), on = ids.every(id => solvedParts.has(id));
     b.setAttribute("aria-pressed", String(on));
-    b.textContent = on ? "✓ פתרתי" : "סמנו כפתורה";
+    b.textContent = on ? "✓ פתרתי" : (b.dataset.small ? "סמנו" : "סמנו כפתורה");
     b.title = on ? "לחצו כדי לבטל את הסימון" : "הסימון נשמר רק בדפדפן הזה";
-    c.classList.toggle("is-solved", on);
-  };
-  b.addEventListener("click", () => { setSolved(q.qid, !solved.has(q.qid)); paint(); });
-  paint();
+  });
+  c.querySelectorAll(".part-item[data-id]").forEach(p => p.classList.toggle("is-solved", solvedParts.has(p.dataset.id)));
+  const all = c.dataset.qid && isQSolved(c.dataset.qid);
+  c.classList.toggle("is-solved", !!all);
+}
+// A small button that copies a direct link to the exercise (…#q57)
+function linkBtn(q, meta) {
+  const n = qnum(q);
+  if (!n || q.suggested) return;
+  const b = el("button", "link-btn", "🔗");
+  b.type = "button";
+  b.title = "העתקת קישור ישיר לתרגיל";
+  b.setAttribute("aria-label", `העתקת קישור ישיר לתרגיל ${n}`);
+  b.addEventListener("click", () => {
+    const url = location.href.split("#")[0] + "#q" + n;
+    const ok = () => { b.textContent = "הקישור הועתק ✓"; setTimeout(() => { b.textContent = "🔗"; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, () => prompt("הקישור לתרגיל:", url));
+    else prompt("הקישור לתרגיל:", url);
+  });
   meta.append(b);
 }
 
@@ -500,8 +654,9 @@ function solvedBtn(q, c, meta) {
 const nSolved = QUESTIONS.filter(q => q.solution).length;
 const nHints = QUESTIONS.filter(q => q.hint).length;
 const BOOK_QIDS = new Set(QUESTIONS.filter(q => q.book && !q.suggested).map(q => q.qid));
+const N_BOOK = Math.max(0, ...QUESTIONS.map(qnum));
 function showStats() {
-  const nSub = [...BOOK_QIDS].filter(id => solved.has(id)).length;
+  const nSub = [...BOOK_QIDS].filter(isQSolved).length;
   document.getElementById("stats").innerHTML =
     `<span><strong>${new Set(QUESTIONS.map(q => q.qid)).size}</strong> תרגילים</span>` +
     `<span><strong>${QUESTIONS.length}</strong> סעיפים</span>` +
@@ -519,13 +674,30 @@ topicSel.append(option("", "כל הנושאים"), ...TOPICS.map(t => option(t.n
 if (DATA.sheets && DATA.sheets.length) {
   sheetSel.append(option("", "כל התרגילים"), ...DATA.sheets.map(n => option(String(n), `מטלה ${n}`)));
   document.getElementById("sheet-field").hidden = false;
+  const pills = document.getElementById("sheet-pills");
+  DATA.sheets.forEach(n => {
+    const b = el("button", "pill", String(n));
+    b.type = "button"; b.dataset.sheet = n;
+    b.title = `מטלה ${n}`;
+    b.setAttribute("aria-label", `מטלה ${n}`);
+    b.addEventListener("click", () => setSheet(sheetSel.value === String(n) ? "" : n));
+    pills.append(b);
+  });
+  pills.hidden = false;
 }
-// The mark of an exercise (or a part) that was in a submission sheet: "מטלה 2", with the parts when
-// the question is shown as one card.
-function sheetBadges(q) {
-  return (q.sheet || []).map(([n, parts]) => el("span", "badge sheet",
-    `מטלה ${n}` + (parts ? `: ${parts.includes(",") ? "סעיפים" : "סעיף"} ${parts}` : "")));
+function setSheet(n) {
+  sheetSel.value = n ? String(n) : "";
+  if (n) { searchInput.value = ""; topicSel.value = ""; fillSubs(); }   // a sheet spans several topics
+  render();
+  document.querySelector(".content").scrollIntoView({ behavior: "smooth" });
 }
+let onlyUnsolved = false;
+const unsolvedBtn = document.getElementById("unsolved");
+unsolvedBtn.addEventListener("click", () => {
+  onlyUnsolved = !onlyUnsolved;
+  unsolvedBtn.setAttribute("aria-pressed", String(onlyUnsolved));
+  render();
+});
 function fillSubs() {
   const t = TOPICS.find(t => t.name === topicSel.value);
   subSel.replaceChildren(option("", "כל תתי־הנושאים"), ...(t ? t.subs.map(s => option(s, s)) : []));
@@ -552,8 +724,21 @@ function renderNav() {
       const inSub = inTopic.filter(q => q.sub === sub), n = inSub.length;
       if (!n) return;
       const ids = [...new Set(inSub.map(q => q.qid))].filter(id => BOOK_QIDS.has(id));
-      const allDone = ids.length && ids.every(id => solved.has(id));
-      const b = el("button", "nav-sub", `<span>${sub}${allDone ? '<span class="done" title="פתרתם את כל התרגילים">✓</span>' : ""}</span><b>${n}</b>`);
+      const nDone = ids.filter(isQSolved).length;
+      const allDone = ids.length && nDone === ids.length;
+      const nums = inSub.map(qnum).filter(Boolean);
+      // A question added after its subtopic was published gets a later number, so there may be several runs.
+      const runs = [];
+      [...new Set(nums)].sort((a, b) => a - b).forEach(x => {
+        const last = runs[runs.length - 1];
+        if (last && last[1] === x - 1) last[1] = x; else runs.push([x, x]);
+      });
+      const lo = runs.length;
+      const range = lo ? runs.map(([a, b]) => `<span class="run">${a === b ? a : `${a}–${b}`}</span>`).join(", ") : `${n}`;
+      const prog = allDone ? '<span class="done" title="פתרתם את כל התרגילים">✓</span>'
+        : nDone ? `<span class="done" title="תרגילים שפתרתם">${nDone}/${ids.length}</span>` : "";
+      const game = (EXTRAS[sub] || []).length ? `<span class="game" title="${EXTRAS[sub].map(e => e.kind + ": " + e.name).join(" · ")}">${EXTRAS[sub].some(e => e.kind === "משחק") ? "🎮" : "🔭"}</span>` : "";
+      const b = el("button", "nav-sub", `<span>${sub}${game}${prog}</span><b title="${lo ? "מספרי התרגילים" : "סעיפים"}" dir="ltr">${range}</b>`);
       b.type = "button";
       b.setAttribute("aria-current", String(topicSel.value === t.name && subSel.value === sub));
       b.addEventListener("click", () => { topicSel.value = t.name; fillSubs(); subSel.value = sub; render(); scrollToList(); });
@@ -573,13 +758,17 @@ function card(q) {
   meta.append(el("span", "chip", q.topic), el("span", "chip sub", q.sub));
   if (q.suggested) { c.classList.add("suggested"); meta.append(el("span", "badge suggested", "הצעה חדשה, טרם אושרה")); }
   meta.append(...sheetBadges(q));
-  solvedBtn(q, c, meta);
+  c.dataset.qid = q.qid;
+  if (qnum(q) && !q.suggested) { c.id = "q" + qnum(q); c.dataset.n = qnum(q); }
+  linkBtn(q, meta);
+  solvedBtn([q.id], c, meta);
   c.append(meta);
   // The exercise number, the same as in both PDF booklets
   c.append(el("h2", "source", q.book ? `תרגיל ${q.book}` : "הצעה חדשה"));
   c.append(el("div", "q-text", q.text));
   if (q.notes) c.append(el("div", "note", q.notes));
   answer(q, c);
+  paintCard(c);
   return c;
 }
 
@@ -679,7 +868,10 @@ function groupCard(qs) {
   const meta = el("div", "meta");
   meta.append(el("span", "chip", q.topic), el("span", "chip sub", q.sub));
   if (q.suggested) { c.classList.add("suggested"); meta.append(el("span", "badge suggested", "הצעה חדשה, טרם אושרה")); }
-  solvedBtn(q, c, meta);
+  c.dataset.qid = q.qid;
+  if (qnum(q) && !q.suggested) { c.id = "q" + qnum(q); c.dataset.n = qnum(q); }
+  linkBtn(q, meta);
+  solvedBtn(qs.map(p => p.id), c, meta);
   c.append(meta);
   c.append(el("h2", "source", q.book ? `תרגיל ${q.book.replace(/[\u05d0-\u05ea]+$/, "")}` : "הצעה חדשה"));
   const tmp = el("div", "", q.text);
@@ -687,18 +879,34 @@ function groupCard(qs) {
   if (intro) c.append(el("div", "q-text", intro.innerHTML));
   qs.forEach(p => {
     const box = el("section", "part-item");
-    box.append(...sheetBadges(p));
+    box.dataset.id = p.id;
+    const badges = sheetBadges(p);
+    if (badges.length) { const head = el("div", "part-head"); head.append(...badges); box.append(head); }
     const t = el("div", "", p.text);
     const part = t.querySelector(".part");
-    box.append(el("div", "q-text", part ? part.outerHTML : p.text));
+    const line = el("div", "part-line");
+    line.append(el("div", "q-text", part ? part.outerHTML : p.text));
+    solvedBtn([p.id], c, line, true);
+    box.append(line);
     answer(p, box);
     c.append(box);
   });
+  paintCard(c);
   return c;
 }
 
 // Items are shown in pages; a heading is inserted whenever the chapter changes.
-function renderList(items) {
+function extraBox(e) {
+  const box = el("aside", "extra");
+  box.append(el("div", "extra-text", `<b>${e.kind === "משחק" ? "🎮" : "🔭"} ${escapeHtml(e.kind)}: ${escapeHtml(e.name)}</b>${escapeHtml(e.text)}`));
+  const a = el("a", "extra-btn", e.kind === "משחק" ? "לשחק ←" : "לפתיחה ←");
+  a.href = e.url; a.target = "_blank"; a.rel = "noopener";
+  box.append(a);
+  return box;
+}
+function renderList(items, opts) {
+  const withExtras = !(opts && opts.noExtras);
+  const seenSubs = new Set();   // a subtopic may come back later in the booklet: its games show once
   const list = el("div", "list");
   main.replaceChildren(list);
   let shown = 0, last = null;
@@ -722,6 +930,10 @@ function renderList(items) {
         last = key;
         chunk.append(el("h2", "chapter-head", key));
       }
+      if (withExtras && !seenSubs.has(g[0].sub)) {
+        seenSubs.add(g[0].sub);
+        (EXTRAS[g[0].sub] || []).forEach(e => chunk.append(extraBox(e)));
+      }
       chunk.append(g.length > 1 || g[0].id !== g[0].qid ? groupCard(g) : card(g[0]));
     }
     shown += n;
@@ -733,24 +945,59 @@ function renderList(items) {
   more.addEventListener("click", page);
   page();
   main.append(more);
+  // The next page loads by itself when the button comes near the screen (the button stays, as a fallback).
+  if (window.IntersectionObserver) {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && !more.hidden) page(); }, { rootMargin: "900px 0px" });
+    io.observe(more);
+  }
+  pager = { page, more: () => !more.hidden };
 }
+let pager = null;
 
+// "57", "תרגיל 57", "שאלה 57" or "#57" in the search box: show that exercise
+function numberQuery() {
+  const m = searchInput.value.trim().match(/^(?:תרגיל|שאלה|#)?\s*(\d{1,3})\s*[\u05d0-\u05ea]?$/);
+  return m ? Number(m[1]) : 0;
+}
 function render() {
+  document.querySelectorAll("#sheet-pills .pill").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sheet === sheetSel.value)));
+  const num = numberQuery();
+  if (num) {
+    renderNav();
+    const items = QUESTIONS.filter(q => !q.suggested && qnum(q) === num);
+    if (!items.length) {
+      count.innerHTML = "";
+      main.replaceChildren(el("p", "empty", `אין בחוברת תרגיל מספר ${num}. בחוברת יש ${N_BOOK} תרגילים.`));
+      return;
+    }
+    const q = items[0];
+    count.replaceChildren();
+    const note = el("div", "jump-note", `תרגיל <strong>${num}</strong> · ${escapeHtml(q.topic)} · ${escapeHtml(q.sub)}`);
+    const all = el("button", "btn", "לכל התרגילים בתת־נושא הזה");
+    all.type = "button";
+    all.addEventListener("click", () => jumpTo(num));
+    note.append(all);
+    count.append(note);
+    renderList(items, { noExtras: true });
+    return;
+  }
   const topic = topicSel.value, sub = subSel.value, sheet = Number(sheetSel.value);
   const words = fold(searchInput.value.trim()).split(" ").filter(Boolean);
-  const nActive = [topicSel, subSel, sheetSel].filter(x => x.value).length + (words.length ? 1 : 0);
+  const nActive = [topicSel, subSel, sheetSel].filter(x => x.value).length + (words.length ? 1 : 0) + (onlyUnsolved ? 1 : 0);
   document.getElementById("active-count").textContent = nActive ? `${nActive} פעילים` : "";
   document.getElementById("clear").hidden = !nActive;
   renderNav();
   const items = QUESTIONS.filter(q => (!topic || q.topic === topic) && (!sub || q.sub === sub) &&
     (!sheet || (q.sheet || []).some(s => s[0] === sheet)) &&
-    (!words.length || matchesSearch(q, words)));
+    (!words.length || matchesSearch(q, words)) &&
+    (!onlyUnsolved || q.suggested || !q.book || !solvedParts.has(q.id)));
   count.innerHTML = words.length
     ? `נמצאו <strong>${items.length}</strong> סעיפים עבור ״${escapeHtml(searchInput.value.trim())}״`
     : `מוצגים <strong>${items.length}</strong> סעיפים`;
   if (!items.length) {
     main.replaceChildren(el("p", "empty", words.length
       ? "לא נמצאו סעיפים שמכילים את כל המילים האלה. נסו מילה אחרת או קצרה יותר, או נקו את הסינון."
+      : onlyUnsolved ? "סימנתם כפתורים את כל הסעיפים כאן. כל הכבוד! 🎉"
       : "אין סעיפים שמתאימים לסינון הזה. בחרו תת־נושא אחר או נקו את הסינון."));
     return;
   }
@@ -762,7 +1009,11 @@ subSel.addEventListener("change", render);
 sheetSel.addEventListener("change", render);
 let searchTimer;
 searchInput.addEventListener("input", () => { clearTimeout(searchTimer); searchTimer = setTimeout(render, 200); });
-function clearFilters() { searchInput.value = ""; topicSel.value = ""; sheetSel.value = ""; fillSubs(); render(); }
+function clearFilters() {
+  searchInput.value = ""; topicSel.value = ""; sheetSel.value = "";
+  onlyUnsolved = false; unsolvedBtn.setAttribute("aria-pressed", "false");
+  fillSubs(); render();
+}
 // The clear button sits in the summary line: don't let the click also fold the panel.
 document.getElementById("clear").addEventListener("click", e => { e.preventDefault(); clearFilters(); });
 
@@ -785,6 +1036,64 @@ document.getElementById("show-side").addEventListener("click", () => {
   setSideHidden(false, true); searchInput.focus();
 });
 try { if (localStorage.getItem(SIDE_KEY)) setSideHidden(true, false); } catch {}
+// Jump to an exercise inside its subtopic: the list is filtered to the subtopic, and pages load until the exercise is there.
+function jumpTo(n) {
+  const q = QUESTIONS.find(x => !x.suggested && qnum(x) === n);
+  if (!q) return false;
+  searchInput.value = ""; sheetSel.value = "";
+  onlyUnsolved = false; unsolvedBtn.setAttribute("aria-pressed", "false");
+  topicSel.value = q.topic; fillSubs(); subSel.value = q.sub;
+  render();
+  let target = document.getElementById("q" + n);
+  while (!target && pager && pager.more()) { pager.page(); target = document.getElementById("q" + n); }
+  if (target) {
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    target.classList.remove("flash"); void target.offsetWidth; target.classList.add("flash");
+  }
+  return true;
+}
+function fromHash() {
+  const m = location.hash.match(/^#q(\d+)$/);
+  return m && jumpTo(Number(m[1]));
+}
+addEventListener("hashchange", fromHash);
+
+// Where am I: the exercise at the top of the screen, shown in a thin bar; the last one is remembered for next time.
+const LAST_KEY = "exercises-9921-last";
+const whereEl = document.getElementById("where"), toTop = document.getElementById("to-top");
+let lastSaved = 0, whereTimer = 0;
+function updateWhere() {
+  whereTimer = 0;
+  const past = main.getBoundingClientRect().top < 0;
+  toTop.hidden = scrollY < 900;
+  if (!past) { whereEl.hidden = true; return; }
+  const cards = main.querySelectorAll(".q[data-n]");
+  let cur = null;
+  for (const c of cards) { if (c.getBoundingClientRect().bottom > 60) { cur = c; break; } }
+  if (!cur) { whereEl.hidden = true; return; }
+  const n = Number(cur.dataset.n), q = QUESTIONS.find(x => qnum(x) === n);
+  whereEl.innerHTML = `${escapeHtml(q.topic)} · ${escapeHtml(q.sub)} · <b>תרגיל ${n}</b> מתוך ${N_BOOK}`;
+  whereEl.hidden = false;
+  if (n !== lastSaved) { lastSaved = n; try { localStorage.setItem(LAST_KEY, String(n)); } catch {} }
+}
+addEventListener("scroll", () => { if (!whereTimer) whereTimer = requestAnimationFrame(updateWhere); }, { passive: true });
+toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+
 fillSubs();
-render();
+if (!fromHash()) {
+  render();
+  // Continue where I stopped: offered once on load, if the student scrolled past the first exercises last time.
+  let last = 0;
+  try { last = Number(localStorage.getItem(LAST_KEY)) || 0; } catch {}
+  if (last > 1 && last <= N_BOOK) {
+    const r = document.getElementById("resume");
+    r.innerHTML = `<span>בפעם הקודמת הגעתם לתרגיל <b>${last}</b>.</span>`;
+    const go = el("button", "btn", `להמשיך מתרגיל ${last}`), no = el("button", "btn", "לא עכשיו");
+    go.type = no.type = "button";
+    go.addEventListener("click", () => { r.hidden = true; jumpTo(last); });
+    no.addEventListener("click", () => { r.hidden = true; });
+    r.append(go, no);
+    r.hidden = false;
+  }
+}
 </script>

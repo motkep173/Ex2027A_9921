@@ -111,6 +111,26 @@ def chapter_body(qs, item, subsections=True, lists=True, first_page=True):
 
 
 RELEASE_LINE = '---'     # in structure.txt: the chapters below this line are not yet released to students
+EXTRA_LINE = '@@'        # in structure.txt, under a subtopic: '@@ <משחק|סימולציה> <url> | <name> | <sentence>'
+
+
+def load_extras():
+    """structure.txt -> {subtopic: [(kind, url, name, sentence)]}: games and simulations shown at the start of the subtopic."""
+    out, sub = {}, None
+    with open(os.path.join(HERE, 'structure.txt'), encoding='utf-8') as f:
+        for line in f:
+            line = line.strip()
+            if line.startswith(EXTRA_LINE):
+                head, name, text = [x.strip() for x in line[len(EXTRA_LINE):].split('|')]
+                kind, url = head.split(None, 1)
+                if sub is None:
+                    raise SystemExit(f'structure.txt: {line!r} is not under a subtopic')
+                out.setdefault(sub, []).append((kind, url.strip(), name, text))
+            elif line.startswith('## ') or not line or line.startswith('#') or line == RELEASE_LINE:
+                continue
+            else:
+                sub = line
+    return out
 
 
 def load_structure():
@@ -119,7 +139,7 @@ def load_structure():
     with open(os.path.join(HERE, 'structure.txt'), encoding='utf-8') as f:
         for line in f:
             line = line.strip()
-            if line == RELEASE_LINE:
+            if line == RELEASE_LINE or line.startswith(EXTRA_LINE):
                 continue
             if line.startswith('## '):
                 chapter, ci = line[3:].strip(), ci + 1
@@ -202,7 +222,7 @@ def unreleased():
             line = line.strip()
             if line == RELEASE_LINE:
                 below = True
-            elif below and line and not line.startswith('#'):
+            elif below and line and not line.startswith('#') and not line.startswith(EXTRA_LINE):
                 hidden.add(line)
     return hidden
 
@@ -264,11 +284,19 @@ def write_booklet(qs):
     Suggested questions stay out until they are approved."""
     qs = [q for q in qs if q.get('suggested') != 'yes']
     out = [BOOKLET_HEAD.replace('%__SITENOTE__', '' if has_hints(qs) else SITENOTE_NOHINTS)] + qref_defs(qs)
+    extras, seen = load_extras(), set()
     sheets = load_sheets(qs)
 
     def item(q, head):
         # an exercise of a submission sheet carries a small mark above it
         mark = '\\bksheet{%s}\n' % sheet_label(sheets[q['id']]) if q['id'] in sheets else ''
+        # a game or simulation of the subtopic comes before its first exercise
+        extra = ''
+        if q['subtopic'] not in seen:
+            seen.add(q['subtopic'])
+            extra = ''.join('\\bkextra{%s}{%s}{%s}{%s}\n' % e for e in extras.get(q['subtopic'], []))
+        if extra:   # heading, game box and the start of the exercise stay together
+            return mark + '\\needspace{18\\baselineskip}\n\\bookq[%s]{%s}' % (head + '\n' + extra, q['path'][:-4])
         return mark + '\\bookq[%s]{%s}' % (head, q['path'][:-4])
     out += chapter_body(qs, item, subsections=False, lists=False)
     out.append('\n\\end{document}\n')
