@@ -140,3 +140,9 @@ exp-017
 exp-004
 cov-001
 cov-002
+cov-003
+cov-004
+cov-005
+cov-006
+cov-007
+cov-008
