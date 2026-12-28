@@ -25,7 +25,10 @@
 \begin{solbox}
 הטווחים הם $\mathcal{R}_X=\set{0,1,2,3,4}$ ו-$\mathcal{R}_Y=\set{0,1,2,\dots}$. מפרקים את המאורע לפי הערך של $X$: אם $X=k$, אז צריך $Y=5-k$. $X$ לא יכול להיות 5, ולכן $k$ רץ מ-$0$ עד $4$, ובכל המקרים $5-k\ge1$ בטווח של $Y$. המאורעות $\set{X=k,Y=5-k}$ זרים, ולפי אי-התלות
 \[
-\PP(X+Y=5)=\sum_{k=0}^4\PP(X=k)\PP(Y=5-k)=\sum_{k=0}^4\binom4k0.3^k0.7^{4-k}\cdot e^{-3}\frac{3^{5-k}}{(5-k)!}\approx\ans{0.1708}.
+\begin{aligned}
+\PP(X+Y=5)&=\sum_{k=0}^4\PP(X=k)\PP(Y=5-k)\\
+&=\sum_{k=0}^4\binom4k0.3^k0.7^{4-k}\cdot e^{-3}\frac{3^{5-k}}{(5-k)!}\approx\ans{0.1708}.
+\end{aligned}
 \]
 \end{solbox}
 \item $\PP(X<Y)$.
